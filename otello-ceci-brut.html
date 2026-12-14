@@ -226,6 +226,7 @@ body{background:
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(74,45,18,.16)}
 .ticker{width:100%;margin-left:0;margin-right:0;border-radius:0;border-top-color:rgba(201,164,92,.45);border-bottom-color:rgba(201,164,92,.45);box-shadow:none}
 .ticker-track{animation-duration:120s}
+/*tapfx*/.tap-fx{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;border:1px solid rgba(176,141,62,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,246,214,.35) 45%,rgba(232,201,122,.18) 75%,transparent);transform:translate(-50%,-50%);animation:tapFx var(--d,1.1s) ease-out forwards}@keyframes tapFx{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}14%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),calc(-50% - var(--y,90px))) scale(1.08)}}@media(prefers-reduced-motion:reduce){.tap-fx{display:none}}
 </style>
 </head>
 <body>
@@ -289,5 +290,6 @@ var pBtns=document.querySelectorAll("[data-pair]");
 pBtns.forEach(function(btn){btn.addEventListener("click",function(){pBtns.forEach(function(b){b.setAttribute("aria-pressed","false")});btn.setAttribute("aria-pressed","true");var p=pairs[btn.getAttribute("data-pair")];document.getElementById("pair-tag").textContent=p[0];document.getElementById("pair-title").textContent=p[1];document.getElementById("pair-text").textContent=p[2];})});
 })();
 </script>
+<script>/*tapfx*/(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var a=0;addEventListener('pointerdown',function(e){if(a>48)return;for(var i=0,n=5+Math.random()*4|0;i<n;i++){var s=document.createElement('span');s.className='tap-fx';s.setAttribute('aria-hidden','true');var z=7+Math.random()*13;s.style.width=s.style.height=z+'px';s.style.left=e.clientX+(Math.random()*34-17)+'px';s.style.top=e.clientY+(Math.random()*12-6)+'px';s.style.setProperty('--x',Math.random()*40-20+'px');s.style.setProperty('--y',60+Math.random()*55+'px');s.style.setProperty('--d',.9+Math.random()*.5+'s');document.body.appendChild(s);a++;(function(el){setTimeout(function(){el.remove();a--},1500)})(s)}},{passive:true})})();</script>
 </body>
 </html>
