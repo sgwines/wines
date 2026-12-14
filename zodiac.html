@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#1a1512;--gold:#b8912f;--gold2:#d4af37;--ivory:#faf6ec;--rose:#f3e3d3}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--ivory);color:var(--ink);padding-bottom:64px}
+body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--ivory);color:var(--ink);padding-bottom:calc(max(64px,10vh) + 12px)}
 header{background:radial-gradient(ellipse at 50% -20%,#4a3a1a 0%,var(--ink) 65%);color:var(--ivory);text-align:center;padding:32px 16px 24px;position:relative;overflow:hidden}
 header::before{content:"✦ · ✧ · ✦ · ✧ · ✦ · ✧ · ✦ · ✧ · ✦";position:absolute;top:8px;left:0;right:0;color:var(--gold2);opacity:.5;font-size:11px;letter-spacing:1.2em}
 header .brand{letter-spacing:.35em;font-size:12px;color:var(--gold2)}
@@ -91,7 +91,7 @@ main{perspective:1200px}
 .btn.page{border:1px solid var(--gold);color:var(--ink)}
 .home{display:block;width:fit-content;margin:18px auto 4px;padding:11px 26px;background:var(--ink);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.12em}
 .note{font-size:12px;color:#8a7a5c;text-align:center;margin-top:14px;line-height:1.7}
-footer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--ivory);text-align:center;font-size:13px;padding:14px 8px;letter-spacing:.1em}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--ivory);text-align:center;font-size:13px;padding:10px 8px;letter-spacing:.1em;min-height:max(64px,10vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box}footer .legal-line{display:block;line-height:1.5;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--
 <p class="note">運勢每週一更新，輕鬆看、開心喝就好。<br>想換一支？回 LINE 跟 Ivy 說你的星座和心情，她親自幫你挑。</p>
 <a class="home" href="index.html">← 回到主目錄</a>
 </main>
-<footer>禁止酒駕｜飲酒過量，有害健康｜未滿十八歲禁止飲酒</footer>
+<footer role="note" aria-label="法定警語"><span class="legal-line">禁止酒駕 ／ 飲酒過量，有害健康</span><span class="legal-line">未滿十八歲禁止飲酒</span></footer>
 <script>
 const W="https://sgwines.github.io/wines/",L="https://line.me/R/oaMessage/@787avnji/?";
 const D=[

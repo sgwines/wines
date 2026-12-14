@@ -152,6 +152,7 @@ footer{margin-top:44px;border-top:1px solid var(--ink);padding:24px 0 30px}
 .legal{position:fixed;left:0;right:0;bottom:0;z-index:50;min-height:var(--legal-h);background:var(--dark);color:#f7edd6;border-top:3px solid var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap;text-align:center;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .legal b{font-family:var(--serif-tc);font-weight:600;font-size:clamp(.98rem,4.2vw,1.4rem);letter-spacing:.14em;white-space:nowrap}
 .legal .dot{color:var(--gold2)}
+.legal{flex-direction:column;gap:2px}.legal-line{display:flex;align-items:center;justify-content:center;gap:.35em;line-height:1.35;white-space:nowrap}
 
 /* 桌面再展開 */
 @media (min-width:760px){
@@ -321,11 +322,7 @@ footer{margin-top:44px;border-top:1px solid var(--ink);padding:24px 0 30px}
   </div>
 </footer>
 
-<div class="legal" role="note" aria-label="法定警語">
-  <b>禁止酒駕</b><span class="dot" aria-hidden="true">·</span>
-  <b>飲酒過量，有害健康</b><span class="dot" aria-hidden="true">·</span>
-  <b>未滿十八歲禁止飲酒</b>
-</div>
+<div class="legal" role="note" aria-label="法定警語"><span class="legal-line"><b>禁止酒駕</b><span class="dot" aria-hidden="true">／</span><b>飲酒過量，有害健康</b></span><span class="legal-line"><b>未滿十八歲禁止飲酒</b></span></div>
 
 <script>
 (function(){
