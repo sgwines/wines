@@ -439,10 +439,12 @@ h1 em{font-style:normal;color:var(--gold)}
 /* 跑馬燈：單排慢速、邊緣淡出，點住暫停（與酒款頁一致，不要雙排） */
 .ticker{background:var(--dark);color:#ecdfc2;padding:12px 0;margin-top:28px;border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2)}
 .ticker-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.ticker-track{display:flex;width:max-content;white-space:nowrap;will-change:transform;font-family:var(--serif);font-size:.9rem;letter-spacing:.3em;line-height:1.5;animation:tick-left 120s linear infinite}
+.ticker-track{display:flex;width:max-content;white-space:nowrap;will-change:transform;font-family:var(--serif);font-size:.9rem;letter-spacing:.3em;line-height:1.5;animation:tick-left 180s linear infinite}
 .ticker-track span{padding:0 18px}
 .ticker-track i{color:var(--gold2);font-style:normal}
-.ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
+.ticker:hover .ticker-track,.ticker:active .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-track a{color:#f0d98c;text-decoration:none;padding:0 18px;font-family:var(--serif-tc);letter-spacing:.08em}
+.ticker-track a:hover,.ticker-track a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 @keyframes tick-left{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}}
 
@@ -558,8 +560,8 @@ h1{letter-spacing:.045em;line-height:1.38}
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-mask">
-    <div class="ticker-track" id="tickerTrack"></div>
+  <div class="ticker" aria-label="品牌精神與星座選酒"><div class="ticker-mask">
+    <div class="ticker-track" id="tickerTrack"><a href="catalina-sounds-sauvignon-blanc-2024.html">✦ 雙子座的你，沒看到這支可惜了</a><i>✦</i><span>SUNSHINE GOLD WINES</span><i>✦</i><a href="penalolen-cabernet-sauvignon.html">✦ 白羊座先別衝，這支值得你停三秒</a><i>✦</i><span>SUNSHINE</span><i>✦</i><a href="glenelly-estate-reserve-chardonnay.html">✦ 好吃好喝這件事，金牛座從不將就</a><i>✦</i><span>JOY</span><i>✦</i><a href="db-family-selection-traminer-riesling.html">✦ 巨蟹座的家裡，應該留一支這種的</a><i>✦</i><span>SMILE</span><i>✦</i><a href="18k-pinot-noir-rose-brut.html">✦ 獅子座出場，酒也要有面子</a><i>✦</i><span>CONFIDENCE</span><i>✦</i><a href="fritz-haag-riesling-qba-2023.html">✦ 處女座挑剔歸挑剔，這支挑不出毛病</a><i>✦</i><span>WHITE</span><i>✦</i><a href="sound-of-white-chardonnay-2022.html">✦ 還在猶豫？天秤座，這支替你選好了</a><i>✦</i><span>RED</span><i>✦</i><a href="atto-finale-appassimento-2022.html">✦ 天蠍座不說喜歡，但這支你會記住</a><i>✦</i><span>SPARKLING</span><i>✦</i><a href="earthsong-single-vineyard-sauvignon-blanc-2024.html">✦ 射手座去哪都行，記得帶這支</a><i>✦</i><a href="italo-cescon-cabernet-sauvignon-riserva-2021.html">✦ 摩羯座，認真的人更該喝點好的</a><i>✦</i><a href="otello-ceci-brut.html">✦ 水瓶座就愛不一樣，這支正好</a><i>✦</i><a href="profumo-moscato-dasti-docg.html">✦ 雙魚座的浪漫，這支接得住</a><i>✦</i><a href="catalina-sounds-sauvignon-blanc-2024.html">✦ 雙子座的你，沒看到這支可惜了</a><i>✦</i><span>SUNSHINE GOLD WINES</span><i>✦</i><a href="penalolen-cabernet-sauvignon.html">✦ 白羊座先別衝，這支值得你停三秒</a><i>✦</i><span>SUNSHINE</span><i>✦</i><a href="glenelly-estate-reserve-chardonnay.html">✦ 好吃好喝這件事，金牛座從不將就</a><i>✦</i><span>JOY</span><i>✦</i><a href="db-family-selection-traminer-riesling.html">✦ 巨蟹座的家裡，應該留一支這種的</a><i>✦</i><span>SMILE</span><i>✦</i><a href="18k-pinot-noir-rose-brut.html">✦ 獅子座出場，酒也要有面子</a><i>✦</i><span>CONFIDENCE</span><i>✦</i><a href="fritz-haag-riesling-qba-2023.html">✦ 處女座挑剔歸挑剔，這支挑不出毛病</a><i>✦</i><span>WHITE</span><i>✦</i><a href="sound-of-white-chardonnay-2022.html">✦ 還在猶豫？天秤座，這支替你選好了</a><i>✦</i><span>RED</span><i>✦</i><a href="atto-finale-appassimento-2022.html">✦ 天蠍座不說喜歡，但這支你會記住</a><i>✦</i><span>SPARKLING</span><i>✦</i><a href="earthsong-single-vineyard-sauvignon-blanc-2024.html">✦ 射手座去哪都行，記得帶這支</a><i>✦</i><a href="italo-cescon-cabernet-sauvignon-riserva-2021.html">✦ 摩羯座，認真的人更該喝點好的</a><i>✦</i><a href="otello-ceci-brut.html">✦ 水瓶座就愛不一樣，這支正好</a><i>✦</i><a href="profumo-moscato-dasti-docg.html">✦ 雙魚座的浪漫，這支接得住</a><i>✦</i></div>
   </div></div>
 
   <section class="catalog" aria-label="酒款目錄">
@@ -880,15 +882,7 @@ h1{letter-spacing:.045em;line-height:1.38}
 </div>
 
 <script>
-// 跑馬燈文字：英文品牌精神字，單排慢速（內容重複兩份讓循環無縫）
-(function(){
-  var words = ["SUNSHINE GOLD WINES","SUNSHINE","JOY","SMILE","CONFIDENCE","WHITE","RED","SPARKLING"];
-  var half = "";
-  for (var r = 0; r < 3; r++) {
-    for (var i = 0; i < words.length; i++) half += "<span>" + words[i] + "</span><i>✦</i>";
-  }
-  document.getElementById("tickerTrack").innerHTML = half + half;
-})();
+// 跑馬燈內容為靜態 HTML（星座句直接寫在 tickerTrack 裡，不靠 JS 注入）
 
 // 三大分類分頁籤
 (function(){
