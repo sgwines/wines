@@ -220,7 +220,7 @@ function wineCard(w,main,matched){
       +'<div class="wine-meta">'+CAT_TXT[w.cat]+' · '+w.region+'<br>'+w.grape+'</div></div></div>')
    +(main&&why?'<div class="why"><b>為什麼適合你：</b>你選的感覺是'+why+'，這支正好對味。</div>':'')
    +'<div class="flavor"><span>風味</span> '+w.flavor+'<br><span>餐搭</span> '+w.pair+'</div>'
-   +'<button type="button" class="add6" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入我的六瓶，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入我的六瓶</span><span class="qb"></span></button>'
+   +'<button type="button" class="add6" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入托盤，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入托盤</span><span class="qb"></span></button>'
    +'<a class="btn btn-line" href="'+line+'" target="_blank" rel="noopener">回 LINE 詢問這支酒</a>'
    +'<a class="btn btn-page" href="'+page+'" target="_blank" rel="noopener">看這支酒的介紹</a>';
 }
@@ -230,7 +230,7 @@ const traySel=[];
 function trayTotal(){return traySel.reduce((a,w)=>a+w.q,0)}
 function traySync(w){document.querySelectorAll('.add6').forEach(b=>{if(b.dataset.name!==w.name)return;
   b.classList.toggle('on',w.q>0);
-  b.querySelector('.add6-txt').textContent=w.q>0?'\u2665\uff0b 已加入我的六瓶，再加一瓶':'\u2661\uff0b 加入我的六瓶';
+  b.querySelector('.add6-txt').textContent=w.q>0?'\u2665\uff0b 已加入托盤':'\u2661\uff0b 加入托盤';
   b.querySelector('.qb').textContent=w.q>0?('\u00d7'+w.q):'';});}
 function trayRender(){const n=trayTotal(),tray=document.getElementById('tray'),
   slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint');
