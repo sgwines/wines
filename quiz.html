@@ -72,7 +72,7 @@ h2.q{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:27px;lin
 .add6 .qb{display:none;position:absolute;top:-8px;right:14px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:linear-gradient(180deg,#e8c877,#c9a94e);color:#241b11;font-size:11.5px;font-weight:800;line-height:20px}
 .add6.on .qb{display:block}
 #tray{position:fixed;left:10px;right:10px;bottom:calc(var(--warn-h) + 8px);z-index:49;display:flex;transform:translateY(calc(100% + 18px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease,visibility 0s linear .38s;align-items:center;gap:8px;background:rgba(23,18,8,.94);border:1px solid rgba(201,169,78,.8);border-radius:18px;padding:8px 10px;color:#f0d98c;max-width:500px;margin:0 auto}
-#tray.show{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease}
+#tray.show{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease}#tray[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){#tray{transition:none}}
 #tray .t{font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap;line-height:1.35;text-align:center}
 #tray .t b{color:#fff;font-size:13px}
@@ -130,7 +130,7 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
 </section>
 </div>
 
-<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true"><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
+<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
 <footer class="warn" aria-label="法定警語">
   <div>禁止酒駕／飲酒過量，有害健康</div>
   <div>未滿十八歲禁止飲酒</div>
@@ -240,7 +240,7 @@ function trayRender(){const n=trayTotal(),tray=document.getElementById('tray'),
   traySel.forEach(w=>{const c=document.createElement('span');c.className='chip';c.title='點一下減少一瓶';c.setAttribute('role','button');
     c.innerHTML='<img src="'+w.img+'" alt=""><b>\u00d7'+w.q+'</b><i>\u2212</i>';
     c.onclick=()=>{w.q--;if(w.q<1)traySel.splice(traySel.indexOf(w),1);traySync(w);trayRender()};slots.appendChild(c)});
-  tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);tray.setAttribute('aria-hidden',n>0?'false':'true');
+  tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);if(n===0){tray.hidden=true}else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}tray.setAttribute('aria-hidden',n>0?'false':'true');
   if(n>0){const msg=(n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')
       +traySel.map((w,i)=>(i+1)+'. '+w.name+' \u00d7'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？';
     go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);
