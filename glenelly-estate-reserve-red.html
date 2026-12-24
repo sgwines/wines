@@ -224,6 +224,7 @@ footer{margin-top:44px;border-top:1px solid var(--ink);padding:24px 0 30px}
             <div class="invite-title">六瓶一起帶，最划算</div>
             <p>六瓶組合有優惠價（含運費），慢慢喝、送禮都剛好。價格會在 LINE 自動回覆給你，不用等。</p>
           </div>
+          <button type="button" class="add6" data-name="Glenelly Estate Reserve Red" aria-label="加入托盤，可重複點同一支">♡＋ 加入托盤</button>
           <a class="btn btn-line" href="https://line.me/R/oaMessage/@787avnji/?Glenelly%20Estate%20Reserve%20Red" target="_blank" rel="noopener">回 LINE 詢問這支酒</a>
           <p class="assure">想了解保存方式、取貨或寄送，都可以在 LINE 裡跟我們確認。</p>
         </div>
@@ -334,5 +335,46 @@ footer{margin-top:44px;border-top:1px solid var(--ink);padding:24px 0 30px}
 })();
 </script>
 <script>/*tapfx*/(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var a=0;addEventListener('pointerdown',function(e){if(a>48)return;for(var i=0,n=5+Math.random()*4|0;i<n;i++){var s=document.createElement('span');s.className='tap-fx';s.setAttribute('aria-hidden','true');var z=7+Math.random()*13;s.style.width=s.style.height=z+'px';s.style.left=e.clientX+(Math.random()*34-17)+'px';s.style.top=e.clientY+(Math.random()*12-6)+'px';s.style.setProperty('--x',Math.random()*40-20+'px');s.style.setProperty('--y',60+Math.random()*55+'px');s.style.setProperty('--d',.9+Math.random()*.5+'s');document.body.appendChild(s);a++;(function(el){setTimeout(function(){el.remove();a--},1500)})(s)}},{passive:true})})();</script>
+<style>
+.add6{display:block;width:100%;margin-top:12px;padding:13px;border:1.5px solid #c9a94e;border-radius:999px;background:rgba(255,253,248,.94);color:#8a6d2f;font-size:15px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.add6.on{background:#8e2434;border-color:#8e2434;color:#fff}
+#tray{position:fixed;left:10px;right:10px;bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);z-index:49;display:flex;align-items:center;gap:8px;max-width:500px;margin:0 auto;background:rgba(23,18,8,.94);border:1px solid rgba(201,169,78,.8);border-radius:18px;padding:8px 10px;color:#f0d98c;transform:translateY(calc(100% + 18px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s,visibility 0s .38s}
+#tray.show{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s}
+#tray[hidden]{display:none!important}
+#tray .t{font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap;line-height:1.35;text-align:center}
+#tray .t b{color:#fff;font-size:13px}
+#tray .slots{display:flex;gap:6px;flex:1;justify-content:center;overflow-x:auto;padding:2px 0}
+#tray .chip{flex:none;display:flex;align-items:center;gap:3px;height:48px;padding:3px 8px 3px 4px;border:1.5px solid #c9a94e;border-radius:12px;background:#fffdf8;cursor:pointer}
+#tray .chip img{height:40px;max-width:26px;object-fit:contain}
+#tray .chip span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#241b11}
+#tray .chip b{font-size:14px;color:#8e2434;white-space:nowrap}
+#tray .chip i{font-style:normal;color:#b08a3e}
+#tray .goWrap{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+#trayHint{font-size:10px;color:rgba(240,217,140,.85);white-space:nowrap;line-height:1.2}
+#tray a{max-width:148px;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:9px 12px;line-height:1.3;background:rgba(255,253,248,.94);color:#241b11}
+#tray.ready a{background:linear-gradient(180deg,#e8c877,#c9a94e)}
+body.tray-on{padding-bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
+@media (prefers-reduced-motion:reduce){#tray{transition:none}}
+</style>
+<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">回 LINE 詢問 →</a><small id="trayHint"></small></span></div>
+<script>(function(){var KEY='sgw-tray-v1',ID=location.pathname.split('/').pop(),btn=document.querySelector('.add6'),img=document.querySelector('.hero-grid img:not([alt*="logo"])'),sel=[];
+try{sel=JSON.parse(localStorage.getItem(KEY)||'[]').filter(function(w){return w&&w.id&&w.q>0})}catch(e){}
+var tray=document.getElementById('tray'),slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint');
+function total(){return sel.reduce(function(a,w){return a+w.q},0)}
+function render(){try{localStorage.setItem(KEY,JSON.stringify(sel.map(function(w){return{id:w.id,name:w.name,q:w.q}})))}catch(e){}
+var n=total(),me=null;document.getElementById('trayN').textContent=n+'/6';slots.innerHTML='';
+sel.forEach(function(w){if(w.id===ID)me=w;var c=document.createElement('span');c.className='chip';c.title=w.name+'，點一下減少一瓶';c.setAttribute('role','button');
+c.innerHTML=(w.id===ID&&img?'<img src="'+img.src+'" alt="">':'<span>'+w.name+'</span>')+'<b>×'+w.q+'</b><i>−</i>';
+c.onclick=function(){w.q--;if(w.q<1)sel.splice(sel.indexOf(w),1);render()};slots.appendChild(c)});
+btn.classList.toggle('on',!!me);btn.textContent=me?'♥＋ 已加入托盤 ×'+me.q:'♡＋ 加入托盤';
+tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);
+if(n===0)tray.hidden=true;else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}
+tray.setAttribute('aria-hidden',n>0?'false':'true');
+if(n>0){go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+sel.map(function(w,i){return(i+1)+'. '+w.name+' ×'+w.q}).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？');
+go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 →';hint.textContent=n===6?'':'湊滿 6 瓶，享最佳價格'}}
+btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
+var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
+addEventListener('storage',function(e){if(e.key!==KEY)return;try{sel=JSON.parse(e.newValue||'[]')}catch(x){sel=[]}render()});
+render()})();</script>
 </body>
 </html>
