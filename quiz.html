@@ -223,19 +223,20 @@ function wineCard(w,main,matched){
       +'<div class="wine-meta">'+CAT_TXT[w.cat]+' · '+w.region+'<br>'+w.grape+'</div></div></div>')
    +(main&&why?'<div class="why"><b>為什麼適合你：</b>你選的感覺是'+why+'，這支正好對味。</div>':'')
    +'<div class="flavor"><span>風味</span> '+w.flavor+'<br><span>餐搭</span> '+w.pair+'</div>'
-   +'<button type="button" class="add6" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入托盤，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入托盤</span><span class="qb"></span></button>'
+   +'<button type="button" class="add6" data-page="'+w.page+'" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入托盤，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入托盤</span><span class="qb"></span></button>'
    +'<a class="btn btn-line" href="'+line+'" target="_blank" rel="noopener">回 LINE 詢問這支酒</a>'
    +'<a class="btn btn-page" href="'+page+'" target="_blank" rel="noopener">看這支酒的介紹</a>';
 }
 
 // 我的六瓶托盤（與主頁同一套邏輯）
-const traySel=[];
+const TRAY_KEY='sgw-tray-v1';let traySel=[];try{traySel=JSON.parse(localStorage.getItem(TRAY_KEY)||'[]').filter(w=>w&&w.id&&w.q>0)}catch(e){traySel=[]}
+function traySave(){try{localStorage.setItem(TRAY_KEY,JSON.stringify(traySel.map(w=>({id:w.id,name:w.name,q:w.q}))))}catch(e){}}
 function trayTotal(){return traySel.reduce((a,w)=>a+w.q,0)}
-function traySync(w){document.querySelectorAll('.add6').forEach(b=>{if(b.dataset.name!==w.name)return;
+function traySync(w){document.querySelectorAll('.add6').forEach(b=>{if(b.dataset.page!==w.id)return;
   b.classList.toggle('on',w.q>0);
   b.querySelector('.add6-txt').textContent=w.q>0?'\u2665\uff0b 已加入托盤':'\u2661\uff0b 加入托盤';
   b.querySelector('.qb').textContent=w.q>0?('\u00d7'+w.q):'';});}
-function trayRender(){const n=trayTotal(),tray=document.getElementById('tray'),
+function trayRender(){traySave();if(document.getElementById('result').classList.contains('hidden')){document.getElementById('tray').hidden=true;document.body.classList.remove('tray-on');return}traySel.forEach(w=>{if(!w.img&&window.QUIZ_THUMBS)w.img=window.QUIZ_THUMBS[w.id]||''});const n=trayTotal(),tray=document.getElementById('tray'),
   slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint');
   document.getElementById('trayN').textContent=n+'/6';slots.innerHTML='';
   if(!traySel.length)for(let i=0;i<6;i++){const d=document.createElement('span');d.className='slot';d.textContent=i+1;slots.appendChild(d)}
@@ -252,14 +253,16 @@ function trayRender(){const n=trayTotal(),tray=document.getElementById('tray'),
 document.addEventListener('click',e=>{const b=e.target.closest('.add6');if(!b)return;
   const tray=document.getElementById('tray');
   if(trayTotal()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
-  let w=traySel.find(x=>x.name===b.dataset.name);
-  if(!w){w={name:b.dataset.name,img:b.dataset.img,q:0};traySel.push(w)}
+  let w=traySel.find(x=>x.id===b.dataset.page);
+  if(!w){w={id:b.dataset.page,name:b.dataset.name,img:b.dataset.img,q:0};traySel.push(w)}else if(b.dataset.img)w.img=b.dataset.img;
   w.q++;traySync(w);trayRender();});
+window.addEventListener('storage',e=>{if(e.key!==TRAY_KEY)return;try{traySel=JSON.parse(e.newValue||'[]')}catch(x){traySel=[]}document.querySelectorAll('.add6').forEach(b=>{const w=traySel.find(x=>x.id===b.dataset.page);b.classList.toggle('on',!!w);b.querySelector('.add6-txt').textContent=w?'\u2665\uff0b 已加入托盤':'\u2661\uff0b 加入托盤';b.querySelector('.qb').textContent=w?('\u00d7'+w.q):''});trayRender()});
+loadThumbs().then(()=>trayRender());trayRender();
 async function renderResult(){await loadThumbs();
   const ranked=WINES.map(w=>({w,...score(w)})).sort((a,b)=>b.s-a.s);
   $("main").innerHTML='<div class="card">'+wineCard(ranked[0].w,true,ranked[0].matched)+'</div>';
   $("alts").innerHTML=ranked.slice(1,3).map(r=>'<div class="alt-card">'+wineCard(r.w,false,r.matched)+'</div>').join("");
-  show("result");trayRender();
+  show("result");traySel.forEach(traySync);trayRender();
 }
 </script>
 </body>
