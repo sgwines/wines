@@ -132,6 +132,22 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
 </section>
 </div>
 
+<style>/*tray-v2 左右縮小・中間放大・酒名完整顯示*/
+#tray{gap:6px;padding:7px 8px;max-width:500px;margin-left:auto;margin-right:auto}
+body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 122px)}
+#tray .t{flex:0 0 34px;font-size:11px;letter-spacing:0;line-height:1.3;white-space:normal}
+#tray .t b{font-size:12px;white-space:nowrap}
+#tray .slots{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tray .slots::-webkit-scrollbar{display:none}
+#tray .chip{height:auto;min-height:54px;max-width:100%;padding:4px 7px 4px 5px;gap:5px}
+#tray .chip img{height:46px;max-width:24px;flex:none}
+#tray .chip .nm{max-width:none;font-size:11px;line-height:1.35;color:#241b11;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#tray .chip b{font-size:13px;flex:none}
+#tray .chip i{flex:none}
+#tray .goWrap{flex:0 0 76px;gap:3px}
+#tray a{width:76px;max-width:76px;padding:8px 5px;font-size:11.5px;line-height:1.35;box-sizing:border-box}
+#trayHint{font-size:9.5px;white-space:normal;text-align:center;line-height:1.3}
+</style>
 <div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
 <footer class="warn" aria-label="法定警語">
   <div>禁止酒駕／飲酒過量，有害健康</div>
@@ -240,8 +256,8 @@ function trayRender(){traySave();if(document.getElementById('result').classList.
   slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint');
   document.getElementById('trayN').textContent=n+'/6';slots.innerHTML='';
   if(!traySel.length)for(let i=0;i<6;i++){const d=document.createElement('span');d.className='slot';d.textContent=i+1;slots.appendChild(d)}
-  traySel.forEach(w=>{const c=document.createElement('span');c.className='chip';c.title='點一下減少一瓶';c.setAttribute('role','button');
-    c.innerHTML='<img src="'+w.img+'" alt=""><b>\u00d7'+w.q+'</b><i>\u2212</i>';
+  traySel.forEach(w=>{const c=document.createElement('span');c.className='chip';c.title=w.name+'，點一下減少一瓶';c.setAttribute('role','button');
+    c.innerHTML='<img src="'+w.img+'" alt=""><span class="nm">'+w.name+'</span><b>\u00d7'+w.q+'</b><i>\u2212</i>';
     c.onclick=()=>{w.q--;if(w.q<1)traySel.splice(traySel.indexOf(w),1);traySync(w);trayRender()};slots.appendChild(c)});
   tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);if(n===0){tray.hidden=true}else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}tray.setAttribute('aria-hidden',n>0?'false':'true');
   if(n>0){const msg=(n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')
