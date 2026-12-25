@@ -264,7 +264,7 @@ function trayRender(){traySave();if(document.getElementById('result').classList.
       +traySel.map((w,i)=>(i+1)+'. '+w.name+' \u00d7'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？';
     go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);
     go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 \u2192';
-    hint.textContent=n===6?'':'湊滿 6 瓶，享最佳價格';
+    hint.textContent=n===6?'':'六瓶一箱，價格最好';
   }else{go.removeAttribute('href');go.textContent='還差 6 瓶';hint.textContent=''}}
 document.addEventListener('click',e=>{const b=e.target.closest('.add6');if(!b)return;
   const tray=document.getElementById('tray');
