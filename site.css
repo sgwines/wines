@@ -67,3 +67,7 @@ body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,1
 #tray.big .goWrap{order:4;flex:1 1 100%;flex-direction:row;align-items:center;gap:10px}
 #tray.big #trayHint{display:block;font-size:11.5px;white-space:nowrap}
 #tray.big a{flex:1;padding:12px;font-size:14px}
+/*警語帶左下空白處小連結：絕對定位，不改警語字級、位置與帶高*/
+.legalHome{position:absolute;left:8px;bottom:calc(7px + env(safe-area-inset-bottom,0px));z-index:2;display:inline-flex;align-items:center;min-height:28px;padding:3px 8px;border:1px solid rgba(176,141,62,.8);border-radius:999px;background:rgba(255,253,248,.78);color:#7a5c22;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1;white-space:nowrap}
+.legalHome:active{background:#f3e3b8}
+@media (max-width:339px){.legalHome{left:5px;padding:3px 6px;font-size:10.5px}}

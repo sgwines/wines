@@ -19,6 +19,11 @@ btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:
 var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
 addEventListener('storage',function(e){if(e.key!==KEY)return;try{sel=JSON.parse(e.newValue||'[]')}catch(x){sel=[]}render()});
 render()})();
+/*警語帶空白處小連結：酒頁與星座頁回到主目錄（主頁本身是目錄、測驗答題中不加，避免誤觸離開）*/
+(function(){var page=location.pathname.split('/').pop();if(!page||page==='index.html'||page==='quiz.html')return;
+var band=document.querySelector('.legal')||document.querySelector('footer[aria-label="法定警語"]');
+if(!band||band.querySelector('.legalHome'))return;
+var home=document.createElement('a');home.className='legalHome';home.href='index.html';home.textContent='← 主目錄';home.setAttribute('aria-label','回到主目錄看全部酒款');band.appendChild(home)})();
 /*tray-v3 小托盤+放大購物車*/
 (function(){var tray=document.getElementById('tray');if(!tray||tray.dataset.v3)return;tray.dataset.v3='1';
 var big=false,zoom=document.createElement('button');zoom.type='button';zoom.className='zoom';zoom.textContent='放大 ⤢';zoom.setAttribute('aria-expanded','false');zoom.setAttribute('aria-label','放大托盤看酒名與瓶數');
