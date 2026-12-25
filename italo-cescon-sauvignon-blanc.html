@@ -445,5 +445,68 @@ btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:
 var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
 addEventListener('storage',function(e){if(e.key!==KEY)return;try{sel=JSON.parse(e.newValue||'[]')}catch(x){sel=[]}render()});
 render()})();</script>
+<style>/*tray-v3 小托盤+放大購物車*/
+#tray{flex-wrap:nowrap;padding:6px 8px;gap:6px;border-radius:16px}
+#tray .t{flex:0 0 auto;font-size:11px;line-height:1.25}
+#tray .slots{align-items:center}
+#tray .chip{min-height:40px;padding:2px 7px 2px 3px;gap:3px;border-radius:11px}
+#tray .chip img{height:34px;max-width:20px}
+#tray .chip .nm{display:none}
+#tray .chip i{display:none}
+#tray .chip .qctl{display:none}
+#tray .zoom{flex:none;height:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(201,169,78,.9);background:rgba(255,253,248,.1);color:#f0d98c;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#tray .goWrap{flex:0 0 auto}
+#tray a{width:auto;max-width:none;padding:9px 11px;font-size:12.5px;white-space:nowrap}
+#trayHint{display:none}
+body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--tray-h,64px) + 22px)}
+#tray.big{flex-wrap:wrap;padding:10px 12px 12px;border-radius:20px;align-items:center}
+#tray.big .t{font-size:14px;letter-spacing:.06em}
+#tray.big .t br{display:none}
+#tray.big .t b{font-size:14px;margin-left:6px}
+#tray.big .zoom{margin-left:auto}
+#tray.big .slots{order:3;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:7px;max-height:44dvh;overflow-y:auto;overflow-x:hidden;padding:2px 0}
+#tray.big .chip{width:100%;box-sizing:border-box;min-height:60px;padding:5px 8px;gap:9px;cursor:default}
+#tray.big .chip img{height:50px;max-width:30px}
+#tray.big .chip .nm{display:block;flex:1;min-width:0;font-size:13.5px;line-height:1.4}
+#tray.big .chip>b{display:none}
+#tray.big .chip .qctl{display:flex;align-items:center;gap:2px;flex:none}
+#tray.big .qctl button{width:38px;height:38px;border-radius:999px;border:1px solid #c9a94e;background:#fffdf8;color:#8e2434;font-size:19px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+#tray.big .qctl button:active{background:#f3e3b8}
+#tray.big .qctl .qv{min-width:32px;text-align:center;font-size:15px;font-weight:700;color:#241b11;white-space:nowrap}
+#tray.big .goWrap{order:4;flex:1 1 100%;flex-direction:row;align-items:center;gap:10px}
+#tray.big #trayHint{display:block;font-size:11.5px;white-space:nowrap}
+#tray.big a{flex:1;padding:12px;font-size:14px}
+</style>
+<script>/*tray-v3 小托盤+放大購物車*/
+(function(){var tray=document.getElementById('tray');if(!tray||tray.dataset.v3)return;tray.dataset.v3='1';
+var big=false,zoom=document.createElement('button');zoom.type='button';zoom.className='zoom';zoom.textContent='放大 ⤢';zoom.setAttribute('aria-expanded','false');zoom.setAttribute('aria-label','放大托盤看酒名與瓶數');
+tray.insertBefore(zoom,tray.querySelector('.goWrap'));
+function measure(){if(!tray.hidden&&tray.offsetHeight>0)document.documentElement.style.setProperty('--tray-h',tray.offsetHeight+'px')}
+function apply(){tray.classList.toggle('big',big);document.body.classList.toggle('tray-big',big);zoom.textContent=big?'縮小 ⤡':'放大 ⤢';zoom.setAttribute('aria-expanded',big?'true':'false');zoom.setAttribute('aria-label',big?'縮小托盤':'放大托盤看酒名與瓶數');requestAnimationFrame(measure);setTimeout(measure,60)}
+zoom.addEventListener('click',function(e){e.stopPropagation();big=!big;apply()});
+function enhance(){tray.querySelectorAll('.chip').forEach(function(c){if(c.querySelector('.qctl'))return;var nm=c.querySelector('.nm'),b=c.querySelector('b');var q=b?parseInt(b.textContent.replace(/[^0-9]/g,''),10)||1:1;var ctl=document.createElement('span');ctl.className='qctl';ctl.innerHTML='<button type="button" data-d="-1" aria-label="減少一瓶">−</button><span class="qv">'+q+' 瓶</span><button type="button" data-d="1" aria-label="增加一瓶">＋</button>';c.appendChild(ctl);if(nm)c.title=nm.textContent})}
+function change(name,d){var sel=[];try{sel=JSON.parse(localStorage.getItem('sgw-tray-v1')||'[]')}catch(e){sel=[]}
+var tot=sel.reduce(function(a,w){return a+(w.q||0)},0);
+if(d>0&&tot>=6){if(tray.animate)tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
+var w=null;sel.forEach(function(x){if(x.name===name)w=x});if(!w)return;w.q+=d;if(w.q<1)sel.splice(sel.indexOf(w),1);
+var v=JSON.stringify(sel.map(function(x){return{id:x.id,name:x.name,q:x.q}}));
+try{localStorage.setItem('sgw-tray-v1',v)}catch(e){}
+var ev;try{ev=new StorageEvent('storage',{key:'sgw-tray-v1',newValue:v})}catch(e){ev=document.createEvent('Event');ev.initEvent('storage',false,false);ev.key='sgw-tray-v1';ev.newValue=v}
+window.dispatchEvent(ev);
+if(!sel.length){big=false;apply()}}
+tray.addEventListener('click',function(e){
+var btn=e.target.closest?e.target.closest('.qctl button'):null;
+if(btn){e.preventDefault();e.stopPropagation();var c=btn.closest('.chip'),nm=c?c.querySelector('.nm'):null;if(nm)change(nm.textContent,parseInt(btn.getAttribute('data-d'),10));return}
+var chip=e.target.closest?e.target.closest('.chip'):null;
+if(chip){e.preventDefault();e.stopPropagation();if(!big){big=true;apply()}}
+},true);
+var mo=new MutationObserver(function(){enhance();
+if(big&&!tray.classList.contains('big'))tray.classList.add('big');
+if(tray.hidden&&big){big=false;apply()}
+measure()});
+mo.observe(tray,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+enhance();apply();window.addEventListener('resize',measure);
+})();
+</script>
 </body>
 </html>
