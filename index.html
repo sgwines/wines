@@ -445,6 +445,64 @@ h1{font-family:var(--serif-tc);font-weight:600;font-size:clamp(2rem,8.5vw,3.4rem
 h1 em{font-style:normal;color:var(--gold)}
 .spirit{font-size:1.02rem;line-height:1.9;color:var(--ink2);margin:16px 0 0;max-width:38em}
 .spirit strong{font-weight:500;color:var(--ink)}
+/* 節日輕裝飾機制（2026-12-25）：純 CSS＋小程式，零圖片，只在主視覺區。
+   日期到自動開、過節自動移除；開關與節日表在 <script>
+/* FEST_ON總開關，enabled單節開關；range=[起月,起日,訖月,訖日]可跨年；mothers=5月第二週日前週五至當日。加節日加一行 */
+var FEST_ON=true;
+var FESTIVALS=[
+ {id:'xmas',     enabled:true, range:[12,20,12,26], greet:'✦ 聖誕快樂 ✦',   fall:'❄', twinkle:'✦'},
+ {id:'newyear',  enabled:true, range:[12,31,1,2],   greet:'✦ 新年快樂 ✦',   rise:'○', twinkle:'✦'},
+ {id:'valentine',enabled:true, range:[2,12,2,14],   greet:'♡ 情人節快樂 ♡', fall:'♡', twinkle:'✦'},
+ {id:'mothers',  enabled:true, mothers:true,        greet:'❀ 母親節快樂 ❀', fall:'❀', twinkle:'✦'}
+];
+(function(){
+ var layer=document.getElementById('festLayer'),greet=document.getElementById('festGreet');
+ function off(){if(layer)layer.remove();if(greet)greet.remove()}
+ if(!FEST_ON){off();return}
+ var now=new Date(),m=now.getMonth()+1,d=now.getDate(),pick=null;
+ var q=new URLSearchParams(location.search).get('fest');
+ function inRange(r){var cur=m*100+d,a=r[0]*100+r[1],b=r[2]*100+r[3];return a<=b?(cur>=a&&cur<=b):(cur>=a||cur<=b)}
+ function isMothers(){if(m!==5)return false;var first=new Date(now.getFullYear(),4,1).getDay();var secondSun=1+((7-first)%7)+7;return d>=secondSun-2&&d<=secondSun}
+ for(var i=0;i<FESTIVALS.length;i++){var f=FESTIVALS[i];if(!f.enabled)continue;
+   if(q){if(f.id===q){pick=f;break}continue}
+   if(f.mothers?isMothers():inRange(f.range)){pick=f;break}}
+ if(q==='off'||!pick){off();return}
+ document.documentElement.classList.add('fest-on');
+ document.documentElement.setAttribute('data-festival',pick.id);
+ greet.textContent=pick.greet;
+ var html='',pos=[4,12,21,30,39,48,57,66,75,84,92,97],sz=[11,8,13,9,11,8,12,9,11,8,12,9];
+ for(var j=0;j<pos.length;j++){
+   var kind=pick.fall?'':(pick.rise?' class="rise"':'');
+   var ch=pick.fall||pick.rise||'✦';
+   html+='<i'+kind+' style="left:'+pos[j]+'%;font-size:'+sz[j]+'px;animation-duration:'+(10+(j%6))+'s;animation-delay:-'+((j*1.7)%10)+'s">'+ch+'</i>';
+ }
+ var tw=[[8,26],[26,64],[45,20],[63,52],[80,30],[94,70]];
+ for(var k=0;k<tw.length;k++){
+   html+='<i class="tw" style="left:'+tw[k][0]+'%;top:'+tw[k][1]+'px;font-size:'+(9+(k%3)*2)+'px;animation-duration:'+(3.2+k*.3)+'s;animation-delay:-'+(k*.8)+'s">'+(pick.twinkle||'✦')+'</i>';
+ }
+ layer.innerHTML=html;
+})();
+</script>
+</body> 前的節日小程式，
+   之後加節日只在 FESTIVALS 加一行。預覽：網址加 ?fest=xmas／newyear／valentine／mothers，?fest=off 關閉。 */
+.hero{position:relative;overflow:hidden}
+.fest{display:none;position:absolute;inset:0;pointer-events:none;z-index:0}
+html.fest-on .fest{display:block}
+.hero .wrap{position:relative;z-index:1}
+.fest i{position:absolute;top:-16px;font-style:normal;line-height:1;color:var(--fest,#c9a45c);opacity:0;animation:fest-fall linear infinite}
+.fest i.tw{color:var(--fest2,#b08a3e);text-shadow:0 0 6px var(--fest-glow,rgba(201,164,92,.55));animation-name:fest-twinkle}
+.fest i.rise{top:auto;bottom:-14px;animation-name:fest-rise}
+@keyframes fest-fall{0%{transform:translate3d(0,-16px,0) rotate(0deg);opacity:0}12%{opacity:.5}88%{opacity:.36}100%{transform:translate3d(14px,340px,0) rotate(150deg);opacity:0}}
+@keyframes fest-twinkle{0%,100%{transform:translateY(0) scale(.8);opacity:.15}50%{transform:translateY(10px) scale(1.15);opacity:.85}}
+@keyframes fest-rise{0%{transform:translate3d(0,14px,0);opacity:0}15%{opacity:.55}100%{transform:translate3d(-10px,-320px,0);opacity:0}}
+.fest-greet{display:none;margin:18px 0 0;font-family:var(--serif-tc);font-weight:600;font-size:.95rem;letter-spacing:.34em;color:var(--fest2,#a37c3f)}
+html.fest-on .fest-greet{display:block}
+html[data-festival="newyear"]{--fest:#d8b96a;--fest2:#b08a3e;--fest-glow:rgba(216,185,106,.6)}
+html[data-festival="valentine"]{--fest:#d69aa3;--fest2:#b85c68;--fest-glow:rgba(214,154,163,.55)}
+html[data-festival="mothers"]{--fest:#dfb3bc;--fest2:#c07f8d;--fest-glow:rgba(223,179,188,.55)}
+@media (prefers-reduced-motion:reduce){.fest i{animation:none;opacity:.35}}
+
+
 
 /* 跑馬燈：單排慢速、邊緣淡出，點住暫停（與酒款頁一致，不要雙排） */
 .ticker{background:var(--dark);color:#ecdfc2;padding:12px 0;margin-top:28px;border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2)}
@@ -566,10 +624,12 @@ h1{letter-spacing:.045em;line-height:1.38}
 
 <main id="top">
   <div class="hero">
+    <div class="fest" id="festLayer" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kicker">WHITE · RED · SPARKLING</p>
       <h1>把陽光，<em>倒進杯子裡</em></h1>
       <p class="spirit">我們相信，葡萄酒應該像陽光一樣，帶來<strong>快樂與自信</strong>。把陽光倒進杯子裡，讓更多人輕鬆享受葡萄酒的美好——不趕、不複雜，慢慢挑一支你喜歡的。</p>
+      <p class="fest-greet" id="festGreet"></p>
     </div>
   </div>
 
