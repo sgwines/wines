@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 跨年特別版｜找到你的葡萄酒｜女神的陽光酒 Sunshine Gold Wines</title>
-<meta name="description" content="回答 6 個生活小問題，找到適合你的葡萄酒風味。女神的陽光酒 Sunshine Gold Wines 葡萄酒測驗。">
+<title>葡萄酒心情｜2027 跨年特別版｜女神的陽光酒 Sunshine Gold Wines</title>
+<meta name="description" content="選一個今天的心情，找到陪你的那一支酒。女神的陽光酒 Sunshine Gold Wines 葡萄酒心情。">
 <link rel="canonical" href="https://sgwines.github.io/wines/quiz.html">
-<meta property="og:title" content="2027 跨年特別版｜找到你的葡萄酒｜女神的陽光酒 Sunshine Gold Wines">
-<meta property="og:description" content="回答 6 個生活小問題，找到適合你的葡萄酒風味。">
+<meta property="og:title" content="葡萄酒心情｜2027 跨年特別版｜女神的陽光酒 Sunshine Gold Wines">
+<meta property="og:description" content="選一個今天的心情，找到陪你的那一支酒。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sgwines.github.io/wines/quiz.html">
 <style>
@@ -89,6 +89,15 @@ h2.q{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:27px;lin
 #tray.can a{background:rgba(255,253,248,.94);color:#241b11;pointer-events:auto}
 #tray.ready a{background:linear-gradient(180deg,#e8c877,#c9a94e);color:#241b11;pointer-events:auto}
 body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
+
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.mood{background:rgba(255,253,246,.92);border:1px solid var(--line);border-radius:4px;padding:24px 12px 20px;cursor:pointer;text-align:center;color:var(--ink);box-shadow:0 8px 22px rgba(96,72,18,.07)}
+.mood:active{border-color:var(--gold);background:#fdf6df}
+.mood .ic{font-size:22px;color:var(--gold);display:block;margin-bottom:10px}
+.mood .mt{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:19px;font-weight:600;letter-spacing:.06em;display:block}
+.mood .ms{font-size:12.5px;color:var(--muted);display:block;margin-top:6px;line-height:1.6}
+.deep{margin-top:18px;text-align:center}
+.deep button{background:none;border:0;color:var(--gold);font-size:15px;font-weight:700;cursor:pointer;padding:10px;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px}
 </style>
 </head>
 <body>
@@ -103,13 +112,21 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
   <div class="sun" aria-hidden="true"></div>
   <div class="edition"><span>✦ 2027 跨年特別版</span></div>
   <h1>把陽光，<br>倒進杯子裡</h1>
-  <p class="sub">跨年倒數前，回答 6 個小問題，<br>找到陪你迎接新年的那一支。</p>
-  <div class="meta">6 QUESTIONS · 36 WINES</div>
+  <p class="sub">不用想太多。<br>選一個今天的心情，<br>找到陪你迎接 2027 的那一支。</p>
+  <div class="meta">WINE MOOD · 36 WINES</div>
   <div class="card">
-    <button class="btn btn-gold" id="age-yes">我已滿 18 歲，開始測驗</button>
+    <button class="btn btn-gold" id="age-yes">我已滿 18 歲，開始</button>
     <button class="btn btn-ghost" id="age-no">我未滿 18 歲</button>
     <p class="note" id="age-msg">本頁為葡萄酒風味探索，未滿十八歲請勿進入。</p>
   </div>
+</section>
+
+
+<section id="mood" class="hidden">
+  <div class="edition"><span>✦ 2027 跨年特別版</span></div>
+  <h1>今天，<br>是什麼心情？</h1>
+  <p class="sub">不用想太多。今天的你，是哪一種？</p>
+  <div class="mood-grid" id="moodGrid"></div>
 </section>
 
 <section id="quiz" class="hidden">
@@ -121,12 +138,13 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
 </section>
 
 <section id="result" class="hidden">
-  <div class="result-tag">你的葡萄酒風味</div>
+  <div class="result-tag" id="resultTag">你的葡萄酒心情</div>
   <div id="main"></div>
   <div class="alt"><h3>也可以試試這兩支</h3><div id="alts"></div></div>
   <div class="card">
     <p class="sub" style="margin:0">喜歡這支，回 LINE 告訴我，<br>我親自幫您確認安排。</p>
-    <button class="btn btn-ghost" id="restart">重新測一次</button>
+    <button class="btn btn-ghost" id="restart">換個心情</button>
+    <div class="deep"><button id="deep">還想挑得更準？慢慢回答幾個小問題 →</button></div>
     <a class="btn btn-page" href="https://sgwines.github.io/wines/" target="_blank" rel="noopener">看全部酒款</a>
   </div>
 </section>
@@ -176,7 +194,7 @@ const QUESTIONS=[
 const TAG_TXT={celebrate:"有慶祝的氣氛",relax:"適合慢慢放鬆",aromatic:"香氣迷人",structured:"結構完整、撐得住餐桌",easy:"輕鬆好親近",friends:"朋友聚會不踩雷",crisp:"清爽俐落",soft:"柔順圓潤",round:"口感圓潤",full:"濃郁有份量",sweet:"甜美討喜",sweetish:"帶一點甜感",elegant:"優雅細緻",serious:"有層次、值得慢慢品","food-seafood":"配海鮮很對味","food-steak":"配紅肉很對味","food-spicy":"能化解辛辣","food-dessert":"配甜點剛剛好","food-duck":"配鴨肉很出色","food-tomato":"配番茄料理很搭"};
 const CAT_TXT={white:"白酒",red:"紅酒",sparkling:"氣泡酒"};
 
-// 結果頁真酒瓶縮圖延遲載入，測驗頁開啟不拖慢
+// 結果頁真酒瓶縮圖延遲載入，頁面開啟不拖慢
 let thumbsP=null;
 function loadThumbs(){if(window.QUIZ_THUMBS)return Promise.resolve();
  if(!thumbsP)thumbsP=new Promise(res=>{const s=document.createElement('script');
@@ -184,11 +202,12 @@ function loadThumbs(){if(window.QUIZ_THUMBS)return Promise.resolve();
  return thumbsP}
 let step=0,answers=[];
 const $=id=>document.getElementById(id);
-function show(id){["age","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
-$("age-yes").onclick=()=>{loadThumbs();step=0;answers=[];show("quiz");renderQ()};
+function show(id){["age","mood","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
+$("age-yes").onclick=()=>{loadThumbs();show("mood")};
 $("age-no").onclick=()=>{$("age-msg").textContent="謝謝你的誠實。未滿十八歲禁止飲酒，等你長大再來找陽光。";};
 $("back").onclick=()=>{if(step>0){step--;answers.pop();renderQ()}else show("age")};
-$("restart").onclick=()=>{step=0;answers=[];document.body.classList.remove("tray-on");document.getElementById("tray").classList.remove("show","can","ready");show("quiz");renderQ()};
+$("restart").onclick=()=>{step=0;answers=[];show("mood")};
+$("deep").onclick=()=>{loadThumbs();step=0;answers=[];show("quiz");renderQ()};
 function renderQ(){
   const q=QUESTIONS[step];
   $("bar").style.width=(step/QUESTIONS.length*100)+"%";
@@ -211,7 +230,7 @@ function score(w){
   w.tags.forEach(t=>{if(tags[t]){tagScore+=tags[t]*0.9;matched.push(t)}});
   return {s:tagScore+catBonus-Math.sqrt(dist),matched};
 }
-function wineCard(w,main,matched){
+function wineCard(w,main,matched,whyTxt){
   const line="https://line.me/R/oaMessage/@787avnji/?"+encodeURIComponent(w.kw);
   const page="https://sgwines.github.io/wines/"+w.page;
   const why=matched&&matched.length?matched.slice(0,3).map(t=>TAG_TXT[t]).filter(Boolean).join("、"):"";
@@ -222,11 +241,38 @@ function wineCard(w,main,matched){
     :'<div class="alt-top"><div class="thumb"><img src="'+thumb+'" alt="'+w.name+' 酒瓶" loading="lazy" decoding="async"></div>'
       +'<div><div class="wine-name">'+w.name+'</div>'
       +'<div class="wine-meta">'+CAT_TXT[w.cat]+' · '+w.region+'<br>'+w.grape+'</div></div></div>')
-   +(main&&why?'<div class="why"><b>為什麼適合你：</b>你選的感覺是'+why+'，這支正好對味。</div>':'')
+   +(main&&(whyTxt||why)?'<div class="why"><b>為什麼適合這個心情：</b>'+(whyTxt||('你選的感覺是'+why+'，這支正好對味。'))+'</div>':'')
    +'<div class="flavor"><span>風味</span> '+w.flavor+'<br><span>餐搭</span> '+w.pair+'</div>'
    +'<button type="button" class="add6" data-page="'+w.page+'" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入托盤，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入托盤</span><span class="qb"></span></button>'
    +'<a class="btn btn-line" href="'+line+'" target="_blank" rel="noopener">回 LINE 詢問這支酒</a>'
    +'<a class="btn btn-page" href="'+page+'" target="_blank" rel="noopener">看這支酒的介紹</a>';
+}
+
+
+// 葡萄酒心情：點心情直接給酒（主推＋2 支替代）
+const MOODS=[
+ {t:"煩死了",s:"什麼都不想解釋",ic:"✦",wines:["otello-ceci-brut.html","18k-pinot-noir-rose-brut.html","db-family-sparkling-brut.html"],
+  why:"氣泡先衝出來，煩惱排後面。"},
+ {t:"腦袋停不下來",s:"躺下還在想明天",ic:"○",wines:["fritz-haag-riesling-qba-2023.html","la-marenca-moscato-dasti-docg.html","italo-cescon-pinot-grigio.html"],
+  why:"輕盈微甜，腦袋慢慢降速。"},
+ {t:"今天沒壞事",s:"那就慶祝這個",ic:"✿",wines:["chassenay-darce-cuvee-expression-rose-brut.html","astoria-moscato-spumante-dolce.html","profumo-moscato-dasti-docg.html"],
+  why:"慶祝不用等好事發生。"},
+ {t:"想躲起來",s:"群組先靜音",ic:"☾",wines:["fritz-haag-brauneberger-juffer-riesling-kabinett.html","sandrone-valmaggiore-nebbiolo-2022.html","italo-cescon-chardonnay.html"],
+  why:"名園細緻，一個人慢慢品。"},
+ {t:"跟朋友廢話",s:"正事明天再說",ic:"♡",wines:["de-bortoli-the-astronomer-cabernet-sauvignon-2024.html","catalina-sounds-sauvignon-blanc-2024.html","sound-of-white-chardonnay-2022.html"],
+  why:"柔順不踩雷，話匣子自己開。"},
+ {t:"送人怕失禮",s:"拜託不要出錯",ic:"✧",wines:["philippe-leclerc-bourgogne-les-bons-batons-2023.html","glenelly-estate-reserve-chardonnay.html","glenelly-estate-reserve-red.html"],
+  why:"布根地，體面不失禮。"}
+];
+$("moodGrid").innerHTML=MOODS.map((m,i)=>'<button class="mood" data-i="'+i+'"><span class="ic">'+m.ic+'</span><span class="mt">'+m.t+'</span><span class="ms">'+m.s+'</span></button>').join("");
+document.querySelectorAll(".mood").forEach(b=>b.onclick=()=>renderMood(MOODS[+b.dataset.i]));
+async function renderMood(m){await loadThumbs();
+  const byPage=p=>WINES.find(w=>w.page===p);
+  const picks=m.wines.map(byPage).filter(Boolean);
+  $("resultTag").textContent="「"+m.t+"」的心情，這支陪你";
+  $("main").innerHTML='<div class="card">'+wineCard(picks[0],true,null,m.why)+'</div>';
+  $("alts").innerHTML=picks.slice(1).map(w=>'<div class="alt-card">'+wineCard(w,false,null)+'</div>').join("");
+  show("result");traySel.forEach(traySync);trayRender();
 }
 
 // 我的六瓶托盤（與主頁同一套邏輯）
@@ -259,7 +305,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add6');if(!b)re
   w.q++;traySync(w);trayRender();});
 window.addEventListener('storage',e=>{if(e.key!==TRAY_KEY)return;try{traySel=JSON.parse(e.newValue||'[]')}catch(x){traySel=[]}document.querySelectorAll('.add6').forEach(b=>{const w=traySel.find(x=>x.id===b.dataset.page);b.classList.toggle('on',!!w);b.querySelector('.add6-txt').textContent=w?'\u2665\uff0b 已加入托盤':'\u2661\uff0b 加入托盤';b.querySelector('.qb').textContent=w?('\u00d7'+w.q):''});trayRender()});
 loadThumbs().then(()=>trayRender());trayRender();
-async function renderResult(){await loadThumbs();
+async function renderResult(){await loadThumbs();$("resultTag").textContent="慢慢挑出來的這一支";
   const ranked=WINES.map(w=>({w,...score(w)})).sort((a,b)=>b.s-a.s);
   $("main").innerHTML='<div class="card">'+wineCard(ranked[0].w,true,ranked[0].matched)+'</div>';
   $("alts").innerHTML=ranked.slice(1,3).map(r=>'<div class="alt-card">'+wineCard(r.w,false,r.matched)+'</div>').join("");

@@ -19,7 +19,7 @@ btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:
 var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
 addEventListener('storage',function(e){if(e.key!==KEY)return;try{sel=JSON.parse(e.newValue||'[]')}catch(x){sel=[]}render()});
 render()})();
-/*警語帶空白處小連結：酒頁與星座頁回到主目錄（主頁本身是目錄、測驗答題中不加，避免誤觸離開）*/
+/*警語帶空白處小連結：酒頁與星座頁回到主目錄（主頁本身是目錄、心情頁答題中不加，避免誤觸離開）*/
 (function(){var page=location.pathname.split('/').pop();if(!page||page==='index.html'||page==='quiz.html')return;
 var band=document.querySelector('.legal')||document.querySelector('footer[aria-label="法定警語"]');
 if(!band||band.querySelector('.legalHome'))return;
