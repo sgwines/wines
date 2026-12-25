@@ -185,7 +185,7 @@ function trayRender(){traySave();loadThumbs();traySel.forEach(w=>{if(!w.img&&win
  if(n===0){tray.hidden=true}else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}
  tray.setAttribute('aria-hidden',n>0?'false':'true');
  if(n>0){const msg=(n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+traySel.map((w,i)=>(i+1)+'. '+w.name+' ×'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？';
-  go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 →';hint.textContent=n===6?'':'湊滿 6 瓶，享最佳價格'}
+  go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 →';hint.textContent=n===6?'':'六瓶一箱，價格最好'}
  else{go.removeAttribute('href');go.textContent='還差 6 瓶';hint.textContent=''}
  traySyncAll();}
 function addTray(b){const tray=document.getElementById('tray');
