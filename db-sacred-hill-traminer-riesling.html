@@ -408,15 +408,32 @@ footer{margin-top:44px;border-top:1px solid var(--ink);padding:24px 0 30px}
 body.tray-on{padding-bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
 @media (prefers-reduced-motion:reduce){#tray{transition:none}}
 </style>
+<style>/*tray-v2 左右縮小・中間放大・酒名完整顯示*/
+#tray{gap:6px;padding:7px 8px;max-width:500px;margin-left:auto;margin-right:auto}
+body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 122px)}
+#tray .t{flex:0 0 34px;font-size:11px;letter-spacing:0;line-height:1.3;white-space:normal}
+#tray .t b{font-size:12px;white-space:nowrap}
+#tray .slots{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tray .slots::-webkit-scrollbar{display:none}
+#tray .chip{height:auto;min-height:54px;max-width:100%;padding:4px 7px 4px 5px;gap:5px}
+#tray .chip img{height:46px;max-width:24px;flex:none}
+#tray .chip .nm{max-width:none;font-size:11px;line-height:1.35;color:#241b11;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#tray .chip b{font-size:13px;flex:none}
+#tray .chip i{flex:none}
+#tray .goWrap{flex:0 0 76px;gap:3px}
+#tray a{width:76px;max-width:76px;padding:8px 5px;font-size:11.5px;line-height:1.35;box-sizing:border-box}
+#trayHint{font-size:9.5px;white-space:normal;text-align:center;line-height:1.3}
+</style>
 <div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">回 LINE 詢問 →</a><small id="trayHint"></small></span></div>
 <script>(function(){var KEY='sgw-tray-v1',ID=location.pathname.split('/').pop(),btn=document.querySelector('.add6'),img=document.querySelector('.hero-grid img:not([alt*="logo"])'),sel=[];
 try{sel=JSON.parse(localStorage.getItem(KEY)||'[]').filter(function(w){return w&&w.id&&w.q>0})}catch(e){}
-var tray=document.getElementById('tray'),slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint');
+var tray=document.getElementById('tray'),slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint'),thumbsLoading=false;
+function loadThumbs(){if(window.QUIZ_THUMBS||thumbsLoading||!sel.some(function(w){return w.id!==ID}))return;thumbsLoading=true;var sc=document.createElement('script');sc.src='quiz-thumbs.js';sc.onload=function(){render()};document.head.appendChild(sc)}
 function total(){return sel.reduce(function(a,w){return a+w.q},0)}
-function render(){try{localStorage.setItem(KEY,JSON.stringify(sel.map(function(w){return{id:w.id,name:w.name,q:w.q}})))}catch(e){}
+function render(){loadThumbs();try{localStorage.setItem(KEY,JSON.stringify(sel.map(function(w){return{id:w.id,name:w.name,q:w.q}})))}catch(e){}
 var n=total(),me=null;document.getElementById('trayN').textContent=n+'/6';slots.innerHTML='';
 sel.forEach(function(w){if(w.id===ID)me=w;var c=document.createElement('span');c.className='chip';c.title=w.name+'，點一下減少一瓶';c.setAttribute('role','button');
-c.innerHTML=(w.id===ID&&img?'<img src="'+img.src+'" alt="">':'<span>'+w.name+'</span>')+'<b>×'+w.q+'</b><i>−</i>';
+var src=(w.id===ID&&img)?img.src:((window.QUIZ_THUMBS||{})[w.id]||'');c.innerHTML=(src?'<img src="'+src+'" alt="">':'')+'<span class="nm">'+w.name+'</span><b>×'+w.q+'</b><i>−</i>';
 c.onclick=function(){w.q--;if(w.q<1)sel.splice(sel.indexOf(w),1);render()};slots.appendChild(c)});
 btn.classList.toggle('on',!!me);btn.textContent=me?'♥＋ 已加入托盤 ×'+me.q:'♡＋ 加入托盤';
 tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);
