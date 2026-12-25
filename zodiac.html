@@ -148,7 +148,7 @@ body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,1
 #tray a{width:76px;max-width:76px;padding:8px 5px;font-size:11.5px;line-height:1.35;box-sizing:border-box}
 #trayHint{font-size:9.5px;white-space:normal;text-align:center;line-height:1.3}
 </style>
-<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t">我的六瓶<br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
+<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t"><span class="lbl">我的六瓶</span><br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
 <footer role="note" aria-label="法定警語"><span class="legal-line">禁止酒駕 ／ 飲酒過量，有害健康</span><span class="legal-line">未滿十八歲禁止飲酒</span></footer>
 <script>
 const W="https://sgwines.github.io/wines/",L="https://line.me/R/oaMessage/@787avnji/?";
@@ -232,6 +232,9 @@ show(2,false);trayRender();
 <style>/*tray-v3 小托盤+放大購物車*/
 #tray{flex-wrap:nowrap;padding:6px 8px;gap:6px;border-radius:16px}
 #tray .t{flex:0 0 auto;font-size:11px;line-height:1.25}
+#tray .t .lbl,#tray .t br{display:none}
+#tray .t b{font-size:14px;white-space:nowrap}
+#tray.big .t .lbl{display:inline}
 #tray .slots{align-items:center}
 #tray .chip{min-height:40px;padding:2px 7px 2px 3px;gap:3px;border-radius:11px}
 #tray .chip img{height:34px;max-width:20px}
