@@ -143,7 +143,7 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
   <div id="main"></div>
   <div class="alt"><h3>也可以試試這兩支</h3><div id="alts"></div></div>
   <div class="card">
-    <p class="sub" style="margin:0">喜歡這支，回 LINE 告訴我，<br>我親自幫您確認安排。</p>
+    <p class="sub" style="margin:0">喜歡這支，先問價格就好，不用下單。<br>確定喜歡，我再親自幫您確認安排。</p>
     <button class="btn btn-ghost" id="restart">換個心情</button>
     <div class="deep"><button id="deep">還想挑得更準？慢慢回答幾個小問題 →</button></div>
     <a class="btn btn-page" href="https://sgwines.github.io/wines/" target="_blank" rel="noopener">看全部酒款</a>
@@ -292,8 +292,8 @@ function trayRender(){traySave();if(document.getElementById('result').classList.
     c.innerHTML='<img src="'+w.img+'" alt=""><span class="nm">'+w.name+'</span><b>\u00d7'+w.q+'</b><i>\u2212</i>';
     c.onclick=()=>{w.q--;if(w.q<1)traySel.splice(traySel.indexOf(w),1);traySync(w);trayRender()};slots.appendChild(c)});
   tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);if(n===0){tray.hidden=true}else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}tray.setAttribute('aria-hidden',n>0?'false':'true');
-  if(n>0){const isStarter=()=>traySel.length===3&&['fritz-haag-riesling-qba-2023.html','de-bortoli-the-astronomer-cabernet-sauvignon-2024.html','otello-ceci-brut.html'].every(id=>{const w=traySel.find(x=>x.id===id);return w&&w.q===2});const msg=isStarter()?'新手組合':((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')
-      +traySel.map((w,i)=>(i+1)+'. '+w.name+' \u00d7'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？');
+  if(n>0){const isStarter=()=>traySel.length===3&&['fritz-haag-riesling-qba-2023.html','de-bortoli-the-astronomer-cabernet-sauvignon-2024.html','otello-ceci-brut.html'].every(id=>{const w=traySel.find(x=>x.id===id);return w&&w.q===2});const msg=isStarter()?'請提供我新手組合價錢':((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')
+      +traySel.map((w,i)=>(i+1)+'. '+w.name+' \u00d7'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣一箱含運費多少？先問價格就好，不用下單，謝謝！');
     go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);
     go.textContent=n===6?'回 LINE 詢問 →':'回 LINE 詢問 \u2192';
     hint.textContent=n===6?'':'問價格不用下單，慢慢挑';
