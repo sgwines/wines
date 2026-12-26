@@ -73,3 +73,17 @@ body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,1
 .legalHome:active{background:#f3e3b8}
 @media (max-width:339px){.legalHome{left:5px;padding:3px 6px;font-size:10.5px}}
 .assure-line{margin:8px 0 0;font-size:.8rem;line-height:1.5;color:#8a7a5c;text-align:center}
+
+/*2026-12-26測試bug修復：強制淺色、托盤不遮內容/按鈕不裁切*/
+html{color-scheme:light only;background:#fffdf8;scroll-padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + var(--tray-h,64px) + 28px)}
+body{background-color:var(--bg,#fffdf8);color:var(--ink,#241b11)}
+#tray{box-sizing:border-box;max-width:min(500px,calc(100vw - 20px))}
+#tray .slots{min-width:0}
+#tray.big .slots{padding:2px 2px 6px}
+#tray.big .chip{box-sizing:border-box;min-width:0;max-width:100%}
+#tray.big .chip .nm{min-width:0;overflow-wrap:anywhere}
+#tray.big .qctl{flex:none}
+#tray.big .qctl button{flex:none;width:36px;height:36px}
+body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--tray-h,64px) + 30px)}
+body.tray-big{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--tray-h,320px) + 30px)}
+@media (prefers-color-scheme:dark){html{background:#fffdf8}body{background-color:var(--bg,#fffdf8);color:var(--ink,#241b11)}}
