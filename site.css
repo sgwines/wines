@@ -94,3 +94,32 @@ body.tray-big{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,
 #tray.big .qctl button{flex:0 0 36px;width:36px;height:36px;min-height:36px}
 #tray.big .chip .nm{flex:1 1 0!important;min-width:0!important}
 html{color-scheme:only light;forced-color-adjust:none}
+
+/*2026-12-26深色模式徹底修：實色底+明定字色，auto-dark/FB深色不再黑底深字*/
+html{background-color:#fffdf8!important}
+body{background-color:#fffdf8!important;background-image:none!important;color:#241b11!important}
+main,header,section,.panel,.wrap{background-color:transparent}
+.hero{background-color:#fffdf8!important}
+.moodbar{background-color:#fffdf8!important}
+.mood{background-color:#fffdf8!important;color:#4a3d2c!important;border-color:#e3d3ac!important}
+.mood.on{background-color:#1d150c!important;color:#f0d98c!important;border-color:#1d150c!important}
+.mood-note{display:inline-block;background-color:#fdf6e9!important;color:#7a5c22!important;border:1px solid #e3d3ac;border-radius:999px;padding:5px 12px;font-weight:600}
+.mood-note[hidden]{display:none!important}
+h1{color:#161209!important}
+.sub{color:#5f5340!important}
+.result-tag{color:#8a6d2f!important}
+.card{background-color:#fffdf8!important}
+.invite{background-color:#1d150c!important;background-image:linear-gradient(145deg,#2b1d10,#1d150c)!important;color:#f2e7cd!important}
+.invite h2{color:#f7edd2!important}
+.invite p{color:#e6d7b0!important}
+.invite .label{color:#e7d29a!important}
+.invite small{color:#d8c9a3!important}
+/*托盤縮小：三項完整不被放大鈕裁切*/
+#tray .slots{overflow:hidden}
+#tray .chip{padding:2px 5px 2px 2px;gap:2px}
+#tray .chip img{height:30px;max-width:15px}
+#tray .chip b{font-size:12px}
+#tray .zoom{padding:0 8px;font-size:12px}
+#tray a{padding:9px 9px;font-size:12px}
+/*6/6完成回饋：托盤上方小牌*/
+#tray.ready #trayHint{display:block;position:absolute;top:-30px;right:10px;background:#c9a94e;color:#1d150c;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(90,64,24,.3)}
