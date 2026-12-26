@@ -135,3 +135,7 @@ h1{color:#161209!important}
 /*托盤開啟時內容底部留白加大，LINE按鈕可捲出不被遮*/
 body.tray-on main{padding-bottom:calc(var(--tray-h,64px) + 40px)}
 body.tray-on .assure-line{margin-bottom:calc(var(--tray-h,64px) + 20px)}
+/*2026-12-26 6/6徽章精簡：只顯示完成句，酒名放大版看，托盤恢復縮圖+6/6+放大+LINE*/
+#tray.ready #trayHint{white-space:nowrap;font-size:10px}
+#tray .goWrap{flex:none;min-width:0}
+#tray .slots{min-width:0}
