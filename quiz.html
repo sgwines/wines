@@ -151,7 +151,7 @@ body.tray-on{padding-bottom:calc(var(--warn-h) + 92px)}
 </div>
 
 <link rel="stylesheet" href="site.css">
-<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t"><span class="lbl">我的六瓶</span><br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
+<div id="tray" aria-label="我的托盤" aria-hidden="true" hidden><span class="t"><span class="lbl">托盤</span><br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">回 LINE 詢問 →</a><small id="trayHint"></small></span></div>
 <footer class="warn" aria-label="法定警語">
   <div>禁止酒駕／飲酒過量，有害健康</div>
   <div>未滿十八歲禁止飲酒</div>
@@ -275,7 +275,7 @@ async function renderMood(m){await loadThumbs();
   show("result");traySel.forEach(traySync);trayRender();
 }
 
-// 我的六瓶托盤（與主頁同一套邏輯）
+// 托盤（與主頁同一套邏輯）
 const TRAY_KEY='sgw-tray-v1';let traySel=[];try{traySel=JSON.parse(localStorage.getItem(TRAY_KEY)||'[]').filter(w=>w&&w.id&&w.q>0)}catch(e){traySel=[]}
 function traySave(){try{localStorage.setItem(TRAY_KEY,JSON.stringify(traySel.map(w=>({id:w.id,name:w.name,q:w.q}))))}catch(e){}}
 function trayTotal(){return traySel.reduce((a,w)=>a+w.q,0)}
@@ -294,9 +294,9 @@ function trayRender(){traySave();if(document.getElementById('result').classList.
   if(n>0){const msg=(n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')
       +traySel.map((w,i)=>(i+1)+'. '+w.name+' \u00d7'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？';
     go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);
-    go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 \u2192';
-    hint.textContent=n===6?'':'六瓶一箱，價格最好';
-  }else{go.removeAttribute('href');go.textContent='還差 6 瓶';hint.textContent=''}}
+    go.textContent=n===6?'回 LINE 詢問 →':'回 LINE 詢問 \u2192';
+    hint.textContent=n===6?'':'問價格不用下單，慢慢挑';
+  }else{go.removeAttribute('href');go.textContent='回 LINE 詢問 →';hint.textContent=''}}
 document.addEventListener('click',e=>{const b=e.target.closest('.add6');if(!b)return;
   const tray=document.getElementById('tray');
   if(trayTotal()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}

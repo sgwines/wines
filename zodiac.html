@@ -133,7 +133,7 @@ body.tray-on{padding-bottom:calc(max(64px,10vh) + 104px)}
 <p class="note" style="margin-top:8px"><a href="https://freehoroscopeapi.com" target="_blank" rel="noopener" style="color:#8a7a5c">Powered by FreeHoroscopeAPI</a></p>
 </main>
 <link rel="stylesheet" href="site.css">
-<div id="tray" aria-label="收藏我的六瓶" aria-hidden="true" hidden><span class="t"><span class="lbl">我的六瓶</span><br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">還差 6 瓶</a><small id="trayHint"></small></span></div>
+<div id="tray" aria-label="我的托盤" aria-hidden="true" hidden><span class="t"><span class="lbl">托盤</span><br><b id="trayN">0/6</b></span><span class="slots"></span><span class="goWrap"><a id="trayGo" target="_blank" rel="noopener">回 LINE 詢問 →</a><small id="trayHint"></small></span></div>
 <footer role="note" aria-label="法定警語"><span class="legal-line">禁止酒駕 ／ 飲酒過量，有害健康</span><span class="legal-line">未滿十八歲禁止飲酒</span></footer>
 <script>
 const W="https://sgwines.github.io/wines/",L="https://line.me/R/oaMessage/@787avnji/?";
@@ -170,8 +170,8 @@ function trayRender(){traySave();loadThumbs();traySel.forEach(w=>{if(!w.img&&win
  if(n===0){tray.hidden=true}else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}
  tray.setAttribute('aria-hidden',n>0?'false':'true');
  if(n>0){const msg=(n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+traySel.map((w,i)=>(i+1)+'. '+w.name+' ×'+w.q).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？';
-  go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);go.textContent=n===6?'6 瓶最佳價格，回 LINE 詢問':'回 LINE 詢問 →';hint.textContent=n===6?'':'六瓶一箱，價格最好'}
- else{go.removeAttribute('href');go.textContent='還差 6 瓶';hint.textContent=''}
+  go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(msg);go.textContent=n===6?'回 LINE 詢問 →':'回 LINE 詢問 →';hint.textContent=n===6?'':'問價格不用下單，慢慢挑'}
+ else{go.removeAttribute('href');go.textContent='回 LINE 詢問 →';hint.textContent=''}
  traySyncAll();}
 function addTray(b){const tray=document.getElementById('tray');
  if(trayTotal()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
