@@ -584,6 +584,13 @@ h1{letter-spacing:.045em;line-height:1.38}
 .mood-note{margin:0 2px 12px;color:var(--muted);font-size:.9rem}
 .card[hidden],.panel[hidden]{display:none!important}
 .flavor{font-size:.92rem}
+
+/* 聚焦版 2026-12-26：首屏一句話＋第一次買＋一個按鈕；心情星座第二層 */
+.hero .spirit{max-width:22em}
+.second-layer{padding:18px 0 4px}
+.second-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.second-in a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.7);font-weight:600;font-size:.95rem}
+.second-in a span{display:block;margin-top:2px;color:var(--muted);font-weight:400;font-size:.82rem}
 </style>
 <style>.card{position:relative}.fav{position:absolute;top:10px;right:10px;z-index:2;width:50px;height:38px;border-radius:999px;border:1px solid rgba(201,164,92,.8);background:rgba(255,253,248,.94);color:#b08a3e;font-size:19px;font-weight:700;letter-spacing:1px;line-height:38px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(36,27,17,.12);}.fav.on{background:#8e2434;border-color:#8e2434;color:#fff}.fav.on::after{content:attr(data-q);position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:linear-gradient(180deg,#e8c877,#c9a94e);color:#241b11;font-size:11px;font-weight:700;line-height:18px;}#tray{position:fixed;left:10px;right:10px;bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);z-index:21;display:flex;transform:translateY(calc(100% + 18px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease,visibility 0s linear .38s}#tray.show{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease}#tray{align-items:center;gap:8px;background:rgba(23,18,8,.94);border:1px solid rgba(201,169,78,.8);border-radius:18px;padding:8px 10px;color:#f0d98c}#tray[hidden]{display:none!important}#tray .t{font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap;line-height:1.35;text-align:center}#tray .t b{color:#fff;font-size:13px}#tray .slots{display:flex;gap:6px;flex:1;justify-content:center;overflow-x:auto;padding:2px 0;}#tray .slot{flex:none;width:29px;height:46px;border:1.5px dashed rgba(240,217,140,.55);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(240,217,140,.7);background:rgba(255,255,255,.05)}#tray .chip{flex:none;position:relative;display:flex;align-items:center;gap:3px;height:48px;padding:3px 8px 3px 4px;border:1.5px solid #c9a94e;border-radius:12px;background:#fffdf8;cursor:pointer}#tray .chip img{height:40px;max-width:26px;object-fit:contain}#tray .chip b{font-size:14px;color:#8e2434;white-space:nowrap}#tray .chip i{font-style:normal;color:#b08a3e}#tray .goWrap{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}#trayHint{font-size:10px;color:rgba(240,217,140,.85);white-space:nowrap;line-height:1.2}#tray a{white-space:normal;text-align:center;max-width:148px;text-decoration:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.12);color:rgba(240,217,140,.65);pointer-events:none;line-height:1.3}#tray.can a{background:rgba(255,253,248,.94);color:#241b11;pointer-events:auto}#tray.ready a{background:linear-gradient(180deg,#e8c877,#c9a94e);color:#241b11;pointer-events:auto}.zodiac-fab,.quiz-fab{transition:bottom .38s cubic-bezier(.22,.9,.3,1)}body.tray-on .zodiac-fab,body.tray-on .quiz-fab{bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px + var(--tray-h,84px))}body{padding-bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 62px)}body.tray-on{padding-bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 148px)}@media (prefers-reduced-motion:reduce){#tray,.zodiac-fab,.quiz-fab{transition:none}}</style>
 <style>.quiz-fab{position:fixed;left:12px;bottom:calc(var(--legal-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);z-index:19;display:flex;align-items:center;gap:5px;background:linear-gradient(180deg,#e8c877,#c9a94e);color:#241b11;border:1px solid rgba(201,169,78,.9);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 18px rgba(90,64,24,.28)}</style>
@@ -606,20 +613,27 @@ h1{letter-spacing:.045em;line-height:1.38}
     <div class="wrap">
       <p class="kicker">WHITE · RED · SPARKLING</p>
       <h1>把陽光，<em>倒進杯子裡</em></h1>
-      <p class="spirit">我們相信，葡萄酒應該像陽光一樣，帶來<strong>快樂與自信</strong>。把陽光倒進杯子裡，讓更多人輕鬆享受葡萄酒的美好——不趕、不複雜，慢慢挑一支你喜歡的。</p>
+      <p class="spirit">把陽光倒進杯子裡，慢慢挑一支你喜歡的。</p>
       <p class="fest-greet" id="festGreet"></p>
       <div class="starter" aria-label="第一次買新手六瓶組合">
         <span class="starter-kicker">✦ 第一次買</span>
         <h2>照這個六瓶組合就好</h2>
         <p>白、紅、氣泡各兩瓶，聚餐、自己喝、送人都夠用。</p>
         <p class="starter-wines">Fritz Haag QbA ×2 · Astronomer Cabernet ×2 · Otello Ceci Brut ×2</p>
-        <details class="starter-why"><summary>為什麼選這三支？</summary><ul><li><b>Fritz Haag QbA</b>（白）清爽好入口，第一次喝白酒不怕酸得皺眉。</li><li><b>Astronomer Cabernet</b>（紅）柔順不澀，配肉、自己慢慢喝都行。</li><li><b>Otello Ceci Brut</b>（氣泡）慶祝開瓶，聚餐先開這支，氣氛就來了。</li></ul><p>各兩瓶剛好選滿六瓶，不喜歡哪一類，放進托盤後還可以換。</p></details>
+        <details class="starter-why"><summary>我們推薦的理由</summary><ul><li><b>Fritz Haag QbA</b>（白）清爽好入口，第一次喝白酒不怕酸得皺眉。</li><li><b>Astronomer Cabernet</b>（紅）柔順不澀，配肉、自己慢慢喝都行。</li><li><b>Otello Ceci Brut</b>（氣泡）慶祝開瓶，聚餐先開這支，氣氛就來了。</li></ul><p>各兩瓶剛好選滿六瓶，不喜歡哪一類，放進托盤後還可以換。</p></details>
         <button id="starterBtn" type="button">♡＋ 放進我的托盤</button>
-        <small>放進去還可以改，不急著決定</small>
+        
       </div>
 
     </div>
   </div>
+
+  <nav class="second-layer" aria-label="心情與星座選酒">
+    <div class="wrap second-in">
+      <a href="quiz.html?v=5">✦ 葡萄酒心情<span>選今天的心情</span></a>
+      <a href="zodiac.html">✦ 我的星座我的酒<span>翻牌看配酒</span></a>
+    </div>
+  </nav>
 
   <div class="ticker" aria-label="品牌精神與星座選酒"><div class="ticker-mask">
     <div class="ticker-track" id="tickerTrack"><a href="fritz-haag-brauneberger-juffer-riesling-kabinett.html">✦ 雙子座的你，沒看到這支可惜了</a><i>✦</i><span>SUNSHINE GOLD WINES</span><i>✦</i><a href="689-white-wine.html">✦ 白羊座先別衝，這支值得你停三秒</a><i>✦</i><span>SUNSHINE</span><i>✦</i><a href="italo-cescon-pinot-grigio.html">✦ 好吃好喝這件事，金牛座從不將就</a><i>✦</i><span>JOY</span><i>✦</i><a href="db-sacred-hill-traminer-riesling.html">✦ 巨蟹座的家裡，應該留一支這種的</a><i>✦</i><span>SMILE</span><i>✦</i><a href="philippe-leclerc-bourgogne-les-bons-batons-2023.html">✦ 獅子座出場，酒也要有面子</a><i>✦</i><span>CONFIDENCE</span><i>✦</i><a href="sandrone-barbera-dalba-2021.html">✦ 處女座挑剔歸挑剔，這支挑不出毛病</a><i>✦</i><span>WHITE</span><i>✦</i><a href="glenelly-estate-reserve-red.html">✦ 還在猶豫？天秤座，這支替你選好了</a><i>✦</i><span>RED</span><i>✦</i><a href="de-bortoli-the-astronomer-cabernet-sauvignon-2024.html">✦ 天蠍座不說喜歡，但這支你會記住</a><i>✦</i><span>SPARKLING</span><i>✦</i><a href="chassenay-darce-cuvee-expression-rose-brut.html">✦ 射手座去哪都行，記得帶這支</a><i>✦</i><a href="astoria-moscato-spumante-dolce.html">✦ 摩羯座，認真的人更該喝點好的</a><i>✦</i><a href="la-marenca-moscato-dasti-docg.html">✦ 水瓶座就愛不一樣，這支正好</a><i>✦</i><a href="relax-riesling-bubbles-dry.html">✦ 雙魚座的浪漫，這支接得住</a><i>✦</i><a href="fritz-haag-brauneberger-juffer-riesling-kabinett.html">✦ 雙子座的你，沒看到這支可惜了</a><i>✦</i><span>SUNSHINE GOLD WINES</span><i>✦</i><a href="689-white-wine.html">✦ 白羊座先別衝，這支值得你停三秒</a><i>✦</i><span>SUNSHINE</span><i>✦</i><a href="italo-cescon-pinot-grigio.html">✦ 好吃好喝這件事，金牛座從不將就</a><i>✦</i><span>JOY</span><i>✦</i><a href="db-sacred-hill-traminer-riesling.html">✦ 巨蟹座的家裡，應該留一支這種的</a><i>✦</i><span>SMILE</span><i>✦</i><a href="philippe-leclerc-bourgogne-les-bons-batons-2023.html">✦ 獅子座出場，酒也要有面子</a><i>✦</i><span>CONFIDENCE</span><i>✦</i><a href="sandrone-barbera-dalba-2021.html">✦ 處女座挑剔歸挑剔，這支挑不出毛病</a><i>✦</i><span>WHITE</span><i>✦</i><a href="glenelly-estate-reserve-red.html">✦ 還在猶豫？天秤座，這支替你選好了</a><i>✦</i><span>RED</span><i>✦</i><a href="de-bortoli-the-astronomer-cabernet-sauvignon-2024.html">✦ 天蠍座不說喜歡，但這支你會記住</a><i>✦</i><span>SPARKLING</span><i>✦</i><a href="chassenay-darce-cuvee-expression-rose-brut.html">✦ 射手座去哪都行，記得帶這支</a><i>✦</i><a href="astoria-moscato-spumante-dolce.html">✦ 摩羯座，認真的人更該喝點好的</a><i>✦</i><a href="la-marenca-moscato-dasti-docg.html">✦ 水瓶座就愛不一樣，這支正好</a><i>✦</i><a href="relax-riesling-bubbles-dry.html">✦ 雙魚座的浪漫，這支接得住</a><i>✦</i></div>
@@ -970,8 +984,8 @@ h1{letter-spacing:.045em;line-height:1.38}
   </div>
 </footer>
 
-<a class="quiz-fab" href="quiz.html?v=5" aria-label="葡萄酒心情，選一個今天的心情找到適合你的酒">✦ 葡萄酒心情</a>
-<a class="zodiac-fab" href="zodiac.html" aria-label="我的星座我的酒，翻牌看本週運勢配酒"><span class="star">✦</span>我的星座我的酒</a>
+
+
 <div class="legal" role="note" aria-label="法定警語">
   <p><span class="legal-line">禁止酒駕<span class="sep">／</span>飲酒過量，有害健康</span><span class="legal-line">未滿十八歲禁止飲酒</span></p>
 </div>
