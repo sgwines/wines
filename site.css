@@ -123,3 +123,15 @@ h1{color:#161209!important}
 #tray a{padding:9px 9px;font-size:12px}
 /*6/6完成回饋：托盤上方小牌*/
 #tray.ready #trayHint{display:block;position:absolute;top:-30px;right:10px;background:#c9a94e;color:#1d150c;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(90,64,24,.3)}
+
+/*2026-12-26 moodbar黑bar根源修：移除mask、實色淺底深字鎖定*/
+.moodbar{mask-image:none!important;-webkit-mask-image:none!important;background:#fffdf8!important;background-color:#fffdf8!important;forced-color-adjust:none}
+.mood{background:#ffffff!important;background-color:#ffffff!important;color:#241b11!important;border:1px solid #c9a94e!important;forced-color-adjust:none}
+.mood.on{background:#1d150c!important;background-color:#1d150c!important;color:#f0d98c!important}
+.catalog,.catalog .wrap{background:#fffdf8!important;background-color:#fffdf8!important}
+/*已選滿徽章不蓋標題：改托盤內顯示，不浮出*/
+#tray.ready #trayHint{position:static!important;top:auto;right:auto;background:transparent;color:#f0d98c;box-shadow:none;padding:0;font-size:10px}
+#tray.ready{padding-top:10px}
+/*托盤開啟時內容底部留白加大，LINE按鈕可捲出不被遮*/
+body.tray-on main{padding-bottom:calc(var(--tray-h,64px) + 40px)}
+body.tray-on .assure-line{margin-bottom:calc(var(--tray-h,64px) + 20px)}
