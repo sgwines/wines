@@ -14,7 +14,7 @@ btn.classList.toggle('on',!!me);btn.textContent=me?'♥＋ 已加入托盤 ×'+m
 tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);
 if(n===0)tray.hidden=true;else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}
 tray.setAttribute('aria-hidden',n>0?'false':'true');
-if(n>0){go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(isStarter()?'請提供我新手組合價錢':((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+sel.map(function(w,i){return(i+1)+'. '+w.name+' ×'+w.q}).join('\n')+'\n共 '+n+' 瓶，請問這樣一箱含運費多少？先問價格就好，不用下單，謝謝！'));
+if(n>0){go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(isStarter()?'請提供我新手組合價錢':((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+sel.map(function(w,i){return(i+1)+'. '+w.name+' ×'+w.q}).join('\n')+'\n共 '+n+' 瓶，'+(n===6?'請問這樣一箱含運費多少？':'請問這樣多少，含運費嗎？')+'先問價格就好，不用下單，謝謝！'));
 go.textContent=n===6?'回 LINE 詢問 →':'回 LINE 詢問 →';hint.textContent=n===6?'✓ 已選滿一箱含運費':'問價格不用下單，慢慢挑'}}
 btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
 var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
