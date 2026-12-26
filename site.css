@@ -87,3 +87,10 @@ body{background-color:var(--bg,#fffdf8);color:var(--ink,#241b11)}
 body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--tray-h,64px) + 30px)}
 body.tray-big{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,10vh) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--tray-h,320px) + 30px)}
 @media (prefers-color-scheme:dark){html{background:#fffdf8}body{background-color:var(--bg,#fffdf8);color:var(--ink,#241b11)}}
+
+/*2026-12-26徹底修：托盤放大qctl不溢出、深色強制不黑底*/
+#tray.big .chip{overflow:hidden}
+#tray.big .qctl{flex:0 0 auto!important;width:auto!important;min-width:max-content}
+#tray.big .qctl button{flex:0 0 36px;width:36px;height:36px;min-height:36px}
+#tray.big .chip .nm{flex:1 1 0!important;min-width:0!important}
+html{color-scheme:only light;forced-color-adjust:none}
