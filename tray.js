@@ -4,6 +4,7 @@ try{sel=JSON.parse(localStorage.getItem(KEY)||'[]').filter(function(w){return w&
 var tray=document.getElementById('tray'),slots=tray.querySelector('.slots'),go=document.getElementById('trayGo'),hint=document.getElementById('trayHint'),thumbsLoading=false;
 function loadThumbs(){if(window.QUIZ_THUMBS||thumbsLoading||!sel.some(function(w){return w.id!==ID}))return;thumbsLoading=true;var sc=document.createElement('script');sc.src='quiz-thumbs.js';sc.onload=function(){render()};document.head.appendChild(sc)}
 function total(){return sel.reduce(function(a,w){return a+w.q},0)}
+function isStarter(){var ids=['fritz-haag-riesling-qba-2023.html','de-bortoli-the-astronomer-cabernet-sauvignon-2024.html','otello-ceci-brut.html'];return sel.length===3&&ids.every(function(id){var w=null;sel.forEach(function(x){if(x.id===id)w=x});return w&&w.q===2})}
 function render(){loadThumbs();try{localStorage.setItem(KEY,JSON.stringify(sel.map(function(w){return{id:w.id,name:w.name,q:w.q}})))}catch(e){}
 var n=total(),me=null;document.getElementById('trayN').textContent=n+'/6';slots.innerHTML='';
 sel.forEach(function(w){if(w.id===ID)me=w;var c=document.createElement('span');c.className='chip';c.title=w.name+'，點一下減少一瓶';c.setAttribute('role','button');
@@ -13,7 +14,7 @@ btn.classList.toggle('on',!!me);btn.textContent=me?'♥＋ 已加入托盤 ×'+m
 tray.className=n>0?('show'+(n===6?' ready':' can')):'';document.body.classList.toggle('tray-on',n>0);
 if(n===0)tray.hidden=true;else if(tray.hidden){tray.classList.remove('show');tray.hidden=false;void tray.offsetWidth;tray.classList.add('show')}
 tray.setAttribute('aria-hidden',n>0?'false':'true');
-if(n>0){go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+sel.map(function(w,i){return(i+1)+'. '+w.name+' ×'+w.q}).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？');
+if(n>0){go.href='https://line.me/R/oaMessage/@787avnji/?'+encodeURIComponent(isStarter()?'新手組合':((n===6?'您好！我想詢問這六瓶組合：\n':'您好！我想詢問這幾支酒：\n')+sel.map(function(w,i){return(i+1)+'. '+w.name+' ×'+w.q}).join('\n')+'\n共 '+n+' 瓶，請問這樣搭配可以嗎？'));
 go.textContent=n===6?'回 LINE 詢問 →':'回 LINE 詢問 →';hint.textContent=n===6?'':'問價格不用下單，慢慢挑'}}
 btn.addEventListener('click',function(){if(total()>=6){tray.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});return}
 var w=null;sel.forEach(function(x){if(x.id===ID)w=x});if(!w){w={id:ID,name:btn.dataset.name,q:0};sel.push(w)}w.q++;render()});
