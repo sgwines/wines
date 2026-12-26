@@ -38,7 +38,6 @@ body.tray-on{padding-bottom:calc(max(var(--legal-h,0px),var(--warn-h,0px),64px,1
 #tray .t{flex:0 0 auto;font-size:11px;line-height:1.25}
 #tray .t .lbl,#tray .t br{display:none}
 #tray .t b{font-size:14px;white-space:nowrap}
-#tray.big .t .lbl{display:inline}
 #tray .slots{align-items:center}
 #tray .chip{min-height:40px;padding:2px 7px 2px 3px;gap:3px;border-radius:11px}
 #tray .chip img{height:34px;max-width:20px}
