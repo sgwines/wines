@@ -32,6 +32,7 @@ h1{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-weight:600;font
 .btn-gold{background:linear-gradient(135deg,#1d170c,#0f0c06);color:#ecd9a0;border:1px solid #3a2f16}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:12px;font-weight:500}
 .btn-line{background:#06c755;color:#fff;margin-top:14px;border-radius:999px}
+.assure-line{margin:8px 0 0;font-size:.8rem;line-height:1.5;color:#8a7a5c;text-align:center}
 .btn-page{background:transparent;color:var(--ink);border:1px solid var(--gold2);margin-top:10px;border-radius:999px}
 .note{font-size:13px;color:var(--muted);text-align:center;line-height:1.75;margin-top:16px}
 .progress{height:2px;background:#e6d9b8;margin:30px 2px 14px;position:relative}
@@ -246,6 +247,7 @@ function wineCard(w,main,matched,whyTxt){
    +'<div class="flavor"><span>風味</span> '+w.flavor+'<br><span>餐搭</span> '+w.pair+'</div>'
    +'<button type="button" class="add6" data-page="'+w.page+'" data-name="'+w.name+'" data-img="'+thumb+'" aria-label="加入托盤，可重複點同一支"><span class="add6-txt">\u2661\uff0b 加入托盤</span><span class="qb"></span></button>'
    +'<a class="btn btn-line" href="'+line+'" target="_blank" rel="noopener">回 LINE 詢問這支酒</a>'
+   +'<p class="assure-line">先自動回價格，確定喜歡再由我親自確認。</p>'
    +'<a class="btn btn-page" href="'+page+'" target="_blank" rel="noopener">看這支酒的介紹</a>';
 }
 
